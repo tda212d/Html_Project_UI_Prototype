@@ -1,0 +1,225 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>จัดการข้อมูลสินค้า - ระบบจัดการสินค้าคงคลังอัจฉริยะ</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+</head>
+<body class="bg-gray-50 text-gray-800 font-sans">
+    <div class="flex h-screen overflow-hidden">
+        <aside class="w-64 bg-slate-900 text-white flex flex-col shrink-0 shadow-xl z-20">
+            <div class="p-6 border-b border-slate-800">
+                <h2 class="text-xl font-bold tracking-tight text-blue-400">ระบบคลังสินค้า</h2>
+                <p class="text-[10px] uppercase tracking-widest text-slate-500 mt-1">Intelligent Inventory</p>
+            </div>
+            <nav class="flex-1 p-4 space-y-1 overflow-y-auto">
+                <a href="products.html" class="flex items-center space-x-3 py-3 px-4 rounded-lg bg-blue-600 text-white shadow-md">
+                    <i class="fas fa-box w-5 text-center"></i><span class="font-medium">จัดการข้อมูลสินค้า</span>
+                </a>
+                <a href="#" class="flex items-center space-x-3 py-3 px-4 rounded-lg hover:bg-slate-800 transition">
+                    <i class="fas fa-handshake w-5 text-center"></i><span>จัดการข้อมูลคู่ค้า</span>
+                </a>
+                <a href="#" class="flex items-center space-x-3 py-3 px-4 rounded-lg hover:bg-slate-800 transition">
+                    <i class="fas fa-file-import w-5 text-center"></i><span>รับสินค้าเข้าคลัง</span>
+                </a>
+                <a href="#" class="flex items-center space-x-3 py-3 px-4 rounded-lg hover:bg-slate-800 transition text-yellow-400">
+                    <i class="fas fa-dolly w-5 text-center"></i><span>ตัดสต๊อกสินค้า</span>
+                </a>
+            </nav>
+            <div class="p-4 border-t border-slate-800 bg-slate-900/80">
+                <div class="flex items-center space-x-3">
+                    <div class="w-10 h-10 rounded-full bg-blue-500 flex items-center justify-center border-2 border-blue-300 text-sm font-bold shadow-inner">
+                        มช
+                    </div>
+                    <div>
+                        <p class="text-sm font-bold truncate">มหาชัย แซ่หลู่</p>
+                        <p class="text-[11px] text-blue-400 font-medium">พนักงานคลังสินค้า</p>
+                    </div>
+                </div>
+            </div>
+        </aside>
+
+        <main class="flex-1 flex flex-col overflow-hidden bg-gray-50/50">
+            <header class="h-16 bg-white shadow-sm flex items-center justify-between px-8 z-10 border-b border-gray-200">
+                <h1 class="text-xl font-bold text-slate-800 flex items-center">
+                    <i class="fas fa-boxes mr-3 text-blue-600"></i>จัดการข้อมูลสินค้าคงคลัง
+                </h1>
+                <button class="bg-red-50 text-red-600 hover:bg-red-100 hover:text-red-700 px-4 py-2 rounded-lg text-sm font-bold transition flex items-center shadow-sm border border-red-100">
+                    <i class="fas fa-sign-out-alt mr-2"></i>ออกจากระบบ
+                </button>
+            </header>
+
+            <div class="flex-1 p-8 overflow-y-auto">
+                <div class="bg-white p-5 rounded-xl shadow-sm border border-gray-200 mb-6 flex flex-col lg:flex-row justify-between items-center gap-4">
+                    <div class="flex flex-1 w-full space-x-3">
+                        <div class="relative flex-1 max-w-md">
+                            <i class="fas fa-search absolute left-4 top-1/2 transform -translate-y-1/2 text-gray-400"></i>
+                            <input type="text" placeholder="ค้นหา รหัส SKU หรือ ชื่อสินค้า..." class="w-full pl-10 pr-4 py-2.5 bg-gray-50 border border-gray-300 rounded-lg text-sm focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-blue-500 transition">
+                        </div>
+                        <select class="bg-gray-50 border border-gray-300 text-gray-700 text-sm rounded-lg focus:ring-blue-500 focus:border-blue-500 block px-4 py-2.5">
+                            <option value="">ทุกหมวดหมู่</option>
+                            <option value="office">อุปกรณ์สำนักงาน</option>
+                            <option value="paper">กระดาษและสมุด</option>
+                            <option value="file">แฟ้มและอุปกรณ์จัดเก็บ</option>
+                        </select>
+                        <button class="bg-slate-100 text-slate-700 px-4 py-2.5 rounded-lg text-sm font-bold hover:bg-slate-200 transition border border-slate-300">
+                            ค้นหา
+                        </button>
+                    </div>
+                    
+                    <div class="flex space-x-3 w-full lg:w-auto">
+                        <button class="bg-indigo-50 text-indigo-700 px-4 py-2.5 rounded-lg font-bold hover:bg-indigo-100 transition flex items-center text-sm border border-indigo-200 shadow-sm" onclick="alert('เปิดหน้าต่างจัดการหมวดหมู่ (FR-5)')">
+                            <i class="fas fa-tags mr-2"></i>จัดการหมวดหมู่
+                        </button>
+                        <button class="bg-blue-600 text-white px-5 py-2.5 rounded-lg font-bold shadow-md hover:bg-blue-700 transition flex items-center text-sm" onclick="document.getElementById('productModal').classList.remove('hidden')">
+                            <i class="fas fa-plus-circle mr-2"></i>เพิ่มสินค้าใหม่
+                        </button>
+                    </div>
+                </div>
+
+                <div class="bg-white rounded-xl shadow-sm border border-gray-200 overflow-hidden">
+                    <div class="overflow-x-auto">
+                        <table class="w-full text-left border-collapse">
+                            <thead class="bg-slate-50 border-b border-gray-200">
+                                <tr>
+                                    <th class="px-6 py-4 text-xs font-bold text-slate-500 uppercase tracking-wider w-16 text-center">ลำดับ</th>
+                                    <th class="px-6 py-4 text-xs font-bold text-slate-500 uppercase tracking-wider">รหัส SKU (sku)</th>
+                                    <th class="px-6 py-4 text-xs font-bold text-slate-500 uppercase tracking-wider">ชื่อสินค้า (name)</th>
+                                    <th class="px-6 py-4 text-right text-xs font-bold text-slate-500 uppercase tracking-wider">ต้นทุน/หน่วย (cost_price)</th>
+                                    <th class="px-6 py-4 text-right text-xs font-bold text-slate-500 uppercase tracking-wider">ราคาขาย (sell_price)</th>
+                                    <th class="px-6 py-4 text-right text-xs font-bold text-slate-500 uppercase tracking-wider">คงเหลือ (qty_on_hand)</th>
+                                    <th class="px-6 py-4 text-center text-xs font-bold text-slate-500 uppercase tracking-wider">จัดการ</th>
+                                </tr>
+                            </thead>
+                            <tbody class="divide-y divide-gray-100">
+                                <tr class="hover:bg-blue-50/50 transition">
+                                    <td class="px-6 py-4 text-sm text-gray-500 text-center">1</td>
+                                    <td class="px-6 py-4 text-sm font-bold text-slate-700">PRD-A4-80G</td>
+                                    <td class="px-6 py-4">
+                                        <p class="text-sm font-semibold text-slate-800">กระดาษ A4 80 แกรม (500 แผ่น)</p>
+                                        <p class="text-[11px] text-slate-400 mt-0.5">หมวดหมู่: กระดาษและสมุด</p>
+                                    </td>
+                                    <td class="px-6 py-4 text-sm text-right text-slate-600">105.00</td>
+                                    <td class="px-6 py-4 text-sm text-right text-slate-600 font-medium">125.00</td>
+                                    <td class="px-6 py-4 text-right">
+                                        <span class="inline-flex items-center px-2.5 py-1 rounded-full text-xs font-bold bg-green-100 text-green-700">
+                                            500
+                                        </span>
+                                    </td>
+                                    <td class="px-6 py-4 text-center">
+                                        <div class="flex justify-center space-x-2">
+                                            <button class="w-8 h-8 rounded bg-blue-50 text-blue-600 hover:bg-blue-100 transition flex items-center justify-center" title="แก้ไข">
+                                                <i class="fas fa-edit text-sm"></i>
+                                            </button>
+                                            <button class="w-8 h-8 rounded bg-red-50 text-red-600 hover:bg-red-100 transition flex items-center justify-center" title="ลบ">
+                                                <i class="fas fa-trash text-sm"></i>
+                                            </button>
+                                        </div>
+                                    </td>
+                                </tr>
+                                <tr class="hover:bg-blue-50/50 transition">
+                                    <td class="px-6 py-4 text-sm text-gray-500 text-center">2</td>
+                                    <td class="px-6 py-4 text-sm font-bold text-slate-700">PRD-FL-02IN</td>
+                                    <td class="px-6 py-4">
+                                        <p class="text-sm font-semibold text-slate-800">แฟ้มสันกว้าง 2 นิ้ว ตราช้าง</p>
+                                        <p class="text-[11px] text-slate-400 mt-0.5">หมวดหมู่: แฟ้มและอุปกรณ์จัดเก็บ</p>
+                                    </td>
+                                    <td class="px-6 py-4 text-sm text-right text-slate-600">45.00</td>
+                                    <td class="px-6 py-4 text-sm text-right text-slate-600 font-medium">60.00</td>
+                                    <td class="px-6 py-4 text-right">
+                                        <span class="inline-flex items-center px-2.5 py-1 rounded-full text-xs font-bold bg-red-100 text-red-700">
+                                            15 <i class="fas fa-exclamation-circle ml-1"></i>
+                                        </span>
+                                    </td>
+                                    <td class="px-6 py-4 text-center">
+                                        <div class="flex justify-center space-x-2">
+                                            <button class="w-8 h-8 rounded bg-blue-50 text-blue-600 hover:bg-blue-100 transition flex items-center justify-center" title="แก้ไข">
+                                                <i class="fas fa-edit text-sm"></i>
+                                            </button>
+                                            <button class="w-8 h-8 rounded bg-red-50 text-red-600 hover:bg-red-100 transition flex items-center justify-center" title="ลบ">
+                                                <i class="fas fa-trash text-sm"></i>
+                                            </button>
+                                        </div>
+                                    </td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                    
+                    <div class="px-6 py-4 border-t border-gray-200 flex items-center justify-between bg-gray-50/50">
+                        <span class="text-sm text-gray-500">แสดงรายการที่ 1 ถึง 2 จากทั้งหมด 2 รายการ</span>
+                        <div class="flex space-x-1">
+                            <button class="px-3 py-1 border border-gray-300 rounded text-sm text-gray-400 bg-white cursor-not-allowed">ก่อนหน้า</button>
+                            <button class="px-3 py-1 border border-blue-500 rounded text-sm text-white bg-blue-600 font-bold">1</button>
+                            <button class="px-3 py-1 border border-gray-300 rounded text-sm text-gray-600 bg-white hover:bg-gray-50">ถัดไป</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <div id="productModal" class="fixed inset-0 bg-slate-900/60 backdrop-blur-sm hidden flex items-center justify-center z-50">
+        <div class="bg-white rounded-2xl shadow-2xl w-full max-w-3xl overflow-hidden transform transition-all">
+            <div class="bg-blue-600 px-6 py-4 text-white flex justify-between items-center">
+                <h3 class="text-lg font-bold flex items-center"><i class="fas fa-box-open mr-2"></i> ฟอร์มบันทึกข้อมูลสินค้า (FR-4)</h3>
+                <button onclick="document.getElementById('productModal').classList.add('hidden')" class="text-white/80 hover:text-white transition">
+                    <i class="fas fa-times text-xl"></i>
+                </button>
+            </div>
+            
+            <form action="#" class="p-8">
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                    <div class="md:col-span-2">
+                        <label class="block text-sm font-bold text-slate-700 mb-2">ชื่อสินค้า <span class="text-red-500">*</span></label>
+                        <input type="text" name="name" id="name" required placeholder="ระบุชื่อเรียกสินค้า" class="w-full border border-gray-300 rounded-lg bg-white p-2.5 text-sm focus:ring-2 focus:ring-blue-500 focus:border-blue-500 outline-none transition shadow-sm">
+                    </div>
+                    
+                    <div>
+                        <label class="block text-sm font-bold text-slate-700 mb-2">รหัส SKU <span class="text-red-500">*</span></label>
+                        <input type="text" name="sku" id="sku" required placeholder="ตัวอย่าง: PRD-001" class="w-full border border-gray-300 rounded-lg bg-white p-2.5 text-sm focus:ring-2 focus:ring-blue-500 focus:border-blue-500 outline-none transition shadow-sm uppercase">
+                    </div>
+                    <div>
+                        <label class="block text-sm font-bold text-slate-700 mb-2">หมวดหมู่ (FR-5)</label>
+                        <select name="category_id" class="w-full border border-gray-300 rounded-lg bg-white p-2.5 text-sm focus:ring-2 focus:ring-blue-500 focus:border-blue-500 outline-none transition shadow-sm text-gray-700">
+                            <option value="">-- เลือกหมวดหมู่ --</option>
+                            <option value="1">อุปกรณ์สำนักงาน</option>
+                            <option value="2">กระดาษและสมุด</option>
+                        </select>
+                    </div>
+
+                    <div>
+                        <label class="block text-sm font-bold text-slate-700 mb-2">ต้นทุนต่อหน่วย (บาท) <span class="text-red-500">*</span></label>
+                        <input type="number" step="0.01" name="cost_price" id="cost_price" required placeholder="0.00" class="w-full border border-gray-300 rounded-lg bg-white p-2.5 text-sm text-right focus:ring-2 focus:ring-blue-500 focus:border-blue-500 outline-none transition shadow-sm font-mono">
+                    </div>
+                    <div>
+                        <label class="block text-sm font-bold text-slate-700 mb-2">ราคาขายต่อหน่วย (บาท) <span class="text-red-500">*</span></label>
+                        <input type="number" step="0.01" name="sell_price" id="sell_price" required placeholder="0.00" class="w-full border border-gray-300 rounded-lg bg-white p-2.5 text-sm text-right focus:ring-2 focus:ring-blue-500 focus:border-blue-500 outline-none transition shadow-sm font-mono">
+                    </div>
+
+                    <div class="md:col-span-2">
+                        <label class="block text-sm font-bold text-slate-700 mb-2">จำนวนคงเหลือเริ่มต้นในคลัง <span class="text-red-500">*</span></label>
+                        <div class="relative">
+                            <input type="number" name="qty_on_hand" id="qty_on_hand" required placeholder="0" class="w-full border border-gray-300 rounded-lg bg-white p-2.5 text-sm focus:ring-2 focus:ring-blue-500 focus:border-blue-500 outline-none transition shadow-sm">
+                            <div class="absolute inset-y-0 right-0 pr-4 flex items-center pointer-events-none">
+                                <span class="text-gray-500 sm:text-sm">ชิ้น/หน่วย</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="flex justify-end space-x-3 pt-8 mt-6 border-t border-gray-100">
+                    <button type="button" onclick="document.getElementById('productModal').classList.add('hidden')" class="px-6 py-2.5 rounded-lg border border-gray-300 text-gray-700 bg-white font-bold text-sm hover:bg-gray-50 transition shadow-sm">
+                        ยกเลิก
+                    </button>
+                    <button type="submit" class="bg-blue-600 text-white px-8 py-2.5 rounded-lg font-bold text-sm shadow-md hover:bg-blue-700 transition flex items-center">
+                        <i class="fas fa-save mr-2"></i>บันทึกข้อมูล
+                    </button>
+                </div>
+            </form>
+        </div>
+    </div>
+</body>
+</html>

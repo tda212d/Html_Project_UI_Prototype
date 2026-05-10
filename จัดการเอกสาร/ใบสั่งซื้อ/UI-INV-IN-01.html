@@ -1,0 +1,193 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>จัดการใบสั่งซื้อ - ระบบจัดการสินค้าคงคลังอัจฉริยะ</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+</head>
+<body class="bg-gray-50 text-gray-800 font-sans">
+    <div class="flex h-screen overflow-hidden">
+        <aside class="w-64 bg-slate-900 text-white flex flex-col shrink-0 shadow-xl z-20">
+            <div class="p-6 border-b border-slate-800">
+                <h2 class="text-xl font-bold tracking-tight text-blue-400">ระบบจัดการเอกสาร</h2>
+                <p class="text-[10px] uppercase tracking-widest text-slate-500 mt-1">Business Documents</p>
+            </div>
+            <nav class="flex-1 p-4 space-y-1 overflow-y-auto">
+                <a href="products.html" class="flex items-center space-x-3 py-3 px-4 rounded-lg hover:bg-slate-800 transition">
+                    <i class="fas fa-box w-5 text-center"></i><span>จัดการข้อมูลสินค้า</span>
+                </a>
+                <a href="partners.html" class="flex items-center space-x-3 py-3 px-4 rounded-lg hover:bg-slate-800 transition">
+                    <i class="fas fa-handshake w-5 text-center"></i><span>จัดการข้อมูลคู่ค้า</span>
+                </a>
+                <div class="pt-4 pb-2 px-4 text-[10px] font-bold text-slate-500 uppercase tracking-widest">งานเอกสาร</div>
+                <a href="quotations.html" class="flex items-center space-x-3 py-3 px-4 rounded-lg hover:bg-slate-800 transition">
+                    <i class="fas fa-file-invoice w-5 text-center"></i><span>ใบเสนอราคา</span>
+                </a>
+                <a href="purchase_orders.html" class="flex items-center space-x-3 py-3 px-4 rounded-lg bg-blue-600 text-white shadow-md">
+                    <i class="fas fa-shopping-cart w-5 text-center"></i><span class="font-medium">ใบสั่งซื้อ</span>
+                </a>
+                <a href="#" class="flex items-center space-x-3 py-3 px-4 rounded-lg hover:bg-slate-800 transition">
+                    <i class="fas fa-file-signature w-5 text-center"></i><span>ใบแจ้งหนี้</span>
+                </a>
+                <a href="#" class="flex items-center space-x-3 py-3 px-4 rounded-lg hover:bg-slate-800 transition">
+                    <i class="fas fa-receipt w-5 text-center"></i><span>ใบเสร็จรับเงิน</span>
+                </a>
+            </nav>
+            <div class="p-4 border-t border-slate-800 bg-slate-900/80">
+                <div class="flex items-center space-x-3">
+                    <div class="w-10 h-10 rounded-full bg-blue-500 flex items-center justify-center border-2 border-blue-300 text-sm font-bold shadow-inner text-white">
+                        มช
+                    </div>
+                    <div>
+                        <p class="text-sm font-bold truncate">มหาชัย แซ่หลู่</p>
+                        <p class="text-[11px] text-blue-400 font-medium">พนักงานจัดการเอกสาร</p>
+                    </div>
+                </div>
+            </div>
+        </aside>
+
+        <main class="flex-1 flex flex-col overflow-hidden bg-gray-50/50">
+            <header class="h-16 bg-white shadow-sm flex items-center justify-between px-8 z-10 border-b border-gray-200">
+                <h1 class="text-xl font-bold text-slate-800 flex items-center">
+                    <i class="fas fa-shopping-basket mr-3 text-blue-600"></i>จัดการใบสั่งซื้อสินค้า (Purchase Orders)
+                </h1>
+                <button class="bg-red-50 text-red-600 hover:bg-red-100 px-4 py-2 rounded-lg text-sm font-bold transition border border-red-100">
+                    <i class="fas fa-sign-out-alt mr-2"></i>ออกจากระบบ
+                </button>
+            </header>
+
+            <div class="flex-1 p-8 overflow-y-auto">
+                <div class="bg-white p-5 rounded-xl shadow-sm border border-gray-200 mb-6 flex flex-col lg:flex-row justify-between items-center gap-4">
+                    <div class="flex flex-1 w-full space-x-3">
+                        <div class="relative flex-1 max-w-md">
+                            <i class="fas fa-search absolute left-4 top-1/2 transform -translate-y-1/2 text-gray-400"></i>
+                            <input type="text" placeholder="ค้นหา เลขที่ใบสั่งซื้อ หรือ ชื่อซัพพลายเออร์..." class="w-full pl-10 pr-4 py-2.5 bg-gray-50 border border-gray-300 rounded-lg text-sm focus:ring-2 focus:ring-blue-500 outline-none">
+                        </div>
+                        <button class="bg-slate-100 text-slate-700 px-4 py-2.5 rounded-lg text-sm font-bold hover:bg-slate-200 transition border border-slate-300">
+                            ค้นหา
+                        </button>
+                    </div>
+                    
+                    <button class="bg-blue-600 text-white px-6 py-2.5 rounded-lg font-bold shadow-md hover:bg-blue-700 transition flex items-center text-sm" onclick="document.getElementById('poModal').classList.remove('hidden')">
+                        <i class="fas fa-plus-circle mr-2"></i>สร้างใบสั่งซื้อใหม่
+                    </button>
+                </div>
+
+                <div class="bg-white rounded-xl shadow-sm border border-gray-200 overflow-hidden">
+                    <table class="w-full text-left border-collapse">
+                        <thead class="bg-slate-50 border-b border-gray-200 text-slate-500 text-xs font-bold uppercase">
+                            <tr>
+                                <th class="px-6 py-4">เลขที่ใบสั่งซื้อ (doc_no)</th>
+                                <th class="px-6 py-4">วันที่สั่งซื้อ (doc_date)</th>
+                                <th class="px-6 py-4">ซัพพลายเออร์ (partner_id)</th>
+                                <th class="px-6 py-4 text-right">ยอดเงินรวม (total_amount)</th>
+                                <th class="px-6 py-4 text-center">สถานะ (status)</th>
+                                <th class="px-6 py-4 text-center">จัดการ</th>
+                            </tr>
+                        </thead>
+                        <tbody class="divide-y divide-gray-100">
+                            <tr class="hover:bg-blue-50/50 transition">
+                                <td class="px-6 py-4 text-sm font-bold text-blue-600 uppercase">PO-690510-001</td>
+                                <td class="px-6 py-4 text-sm text-slate-600">10 พ.ค. 2569</td>
+                                <td class="px-6 py-4 text-sm font-semibold text-slate-800">บริษัท ออฟฟิศซัพพลาย จำกัด</td>
+                                <td class="px-6 py-4 text-sm text-right font-mono font-bold text-slate-700">45,200.00</td>
+                                <td class="px-6 py-4 text-center">
+                                    <span class="px-3 py-1 rounded-full bg-blue-100 text-blue-700 text-[10px] font-bold border border-blue-200 italic">รอรับสินค้า</span>
+                                </td>
+                                <td class="px-6 py-4 text-center space-x-2">
+                                    <button class="text-blue-500 hover:bg-blue-50 p-2 rounded transition" title="ดูข้อมูล"><i class="fas fa-eye"></i></button>
+                                    <button class="text-indigo-500 hover:bg-indigo-50 p-2 rounded transition" title="พิมพ์ PO"><i class="fas fa-print"></i></button>
+                                </td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <div id="poModal" class="fixed inset-0 bg-slate-900/60 backdrop-blur-sm hidden flex items-center justify-center z-50 p-4">
+        <div class="bg-white rounded-2xl shadow-2xl w-full max-w-4xl overflow-hidden flex flex-col max-h-[90vh]">
+            <div class="bg-blue-600 px-6 py-4 text-white flex justify-between items-center shrink-0">
+                <h3 class="text-lg font-bold flex items-center"><i class="fas fa-cart-plus mr-2"></i> บันทึกใบสั่งซื้อสินค้าใหม่</h3>
+                <button onclick="document.getElementById('poModal').classList.add('hidden')" class="text-white/80 hover:text-white"><i class="fas fa-times text-xl"></i></button>
+            </div>
+            
+            <form action="#" class="p-8 space-y-6 overflow-y-auto">
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-6 border-b border-gray-100 pb-6">
+                    <div>
+                        <label class="block text-sm font-bold text-slate-700 mb-2">ซัพพลายเออร์ / คู่ค้า (partner_id) <span class="text-red-500">*</span></label>
+                        <select name="partner_id" required class="w-full border border-gray-300 rounded-lg p-2.5 text-sm focus:ring-2 focus:ring-blue-500 outline-none bg-white">
+                            <option value="">-- เลือกซัพพลายเออร์ผู้จัดจำหน่าย --</option>
+                            <option value="1">บริษัท ออฟฟิศซัพพลาย จำกัด</option>
+                        </select>
+                    </div>
+                    <div>
+                        <label class="block text-sm font-bold text-slate-700 mb-2">วันที่ต้องการสั่งซื้อ (doc_date) <span class="text-red-500">*</span></label>
+                        <input type="date" name="doc_date" required class="w-full border border-gray-300 rounded-lg p-2.5 text-sm focus:ring-2 focus:ring-blue-500 outline-none">
+                    </div>
+                </div>
+
+                <div>
+                    <div class="flex justify-between items-center mb-4">
+                        <h4 class="font-bold text-slate-800 text-sm uppercase tracking-wide">รายการสินค้าที่สั่งซื้อ</h4>
+                        <button type="button" class="bg-slate-800 text-white px-3 py-1.5 rounded-lg text-xs font-bold hover:bg-slate-700 transition">
+                            <i class="fas fa-plus mr-1"></i> เพิ่มรายการสินค้า
+                        </button>
+                    </div>
+                    <div class="border border-gray-200 rounded-xl overflow-hidden">
+                        <table class="w-full text-left text-sm">
+                            <thead class="bg-slate-50 text-[10px] font-bold text-slate-400 uppercase">
+                                <tr>
+                                    <th class="px-4 py-3">รหัส/ชื่อสินค้า (product_id)</th>
+                                    <th class="px-4 py-3 text-right w-24">จำนวน</th>
+                                    <th class="px-4 py-3 text-right w-32">ราคาทุน/หน่วย</th>
+                                    <th class="px-4 py-3 text-right w-32">รวมเงิน</th>
+                                    <th class="px-4 py-3 text-center w-12"></th>
+                                </tr>
+                            </thead>
+                            <tbody class="divide-y divide-gray-100">
+                                <tr>
+                                    <td class="px-4 py-3 font-medium">
+                                        <select class="w-full border-none bg-transparent focus:ring-0 p-0 text-sm">
+                                            <option>ค้นหาสินค้าจากคลัง...</option>
+                                            <option>PRD-A4-80G : กระดาษ A4 80 แกรม</option>
+                                        </select>
+                                    </td>
+                                    <td class="px-4 py-3 text-right"><input type="number" name="quantity[]" value="1" class="w-full border-none bg-transparent text-right focus:ring-0 p-0"></td>
+                                    <td class="px-4 py-3 text-right font-mono"><input type="number" step="0.01" name="unit_price[]" value="105.00" class="w-full border-none bg-transparent text-right focus:ring-0 p-0"></td>
+                                    <td class="px-4 py-3 text-right font-bold text-slate-700">105.00</td>
+                                    <td class="px-4 py-3 text-center"><button class="text-red-300 hover:text-red-500"><i class="fas fa-trash"></i></button></td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+
+                <div class="flex justify-end pt-4 bg-slate-50 p-6 rounded-xl border border-dashed border-gray-300">
+                    <div class="w-full max-w-[240px] space-y-2">
+                        <div class="flex justify-between text-slate-500 text-xs">
+                            <span>ราคารวมก่อนภาษี:</span>
+                            <span>105.00</span>
+                        </div>
+                        <div class="flex justify-between items-center text-slate-900 font-black text-2xl border-t border-gray-200 pt-2">
+                            <span class="text-sm font-bold uppercase">ยอดสุทธิ:</span>
+                            <span class="text-blue-600">105.00</span>
+                        </div>
+                        <input type="hidden" name="total_amount" value="105.00">
+                    </div>
+                </div>
+
+                <div class="flex justify-end space-x-3 pt-4 border-t border-gray-100 shrink-0">
+                    <button type="button" onclick="document.getElementById('poModal').classList.add('hidden')" class="px-6 py-2.5 rounded-lg border border-gray-300 text-gray-700 bg-white font-bold text-sm hover:bg-gray-50 transition">ยกเลิก</button>
+                    <button type="submit" class="bg-blue-600 text-white px-8 py-2.5 rounded-lg font-bold text-sm shadow-lg hover:bg-blue-700 transition flex items-center">
+                        <i class="fas fa-save mr-2"></i>บันทึกใบสั่งซื้อ
+                    </button>
+                </div>
+            </form>
+        </div>
+    </div>
+</body>
+</html>
