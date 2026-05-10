@@ -1,0 +1,221 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>จัดการข้อมูลพนักงาน - ระบบจัดการสินค้าคงคลังอัจฉริยะ</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+</head>
+<body class="bg-gray-50 text-gray-800 font-sans">
+    <div class="flex h-screen overflow-hidden">
+        <aside class="w-64 bg-slate-900 text-white flex flex-col shrink-0 shadow-xl z-20">
+            <div class="p-6 border-b border-slate-800">
+                <h2 class="text-xl font-bold tracking-tight text-blue-400">ระบบคลังสินค้า</h2>
+                <p class="text-[10px] uppercase tracking-widest text-slate-500 mt-1">Intelligent Inventory</p>
+            </div>
+            <nav class="flex-1 p-4 space-y-1 overflow-y-auto">
+                <div class="pt-2 pb-2 px-4 text-[10px] font-bold text-slate-500 uppercase tracking-widest">การตั้งค่าระบบ</div>
+                <a href="users.html" class="flex items-center space-x-3 py-3 px-4 rounded-lg bg-blue-600 text-white shadow-md">
+                    <i class="fas fa-users-cog w-5 text-center"></i><span class="font-medium">จัดการข้อมูลพนักงาน</span>
+                </a>
+                
+                <div class="pt-6 pb-2 px-4 text-[10px] font-bold text-slate-500 uppercase tracking-widest">ข้อมูลพื้นฐาน</div>
+                <a href="products.html" class="flex items-center space-x-3 py-3 px-4 rounded-lg hover:bg-slate-800 transition">
+                    <i class="fas fa-box w-5 text-center"></i><span>จัดการข้อมูลสินค้า</span>
+                </a>
+                <a href="partners.html" class="flex items-center space-x-3 py-3 px-4 rounded-lg hover:bg-slate-800 transition">
+                    <i class="fas fa-handshake w-5 text-center"></i><span>จัดการข้อมูลคู่ค้า</span>
+                </a>
+            </nav>
+            <div class="p-4 border-t border-slate-800 bg-slate-900/80">
+                <div class="flex items-center space-x-3">
+                    <div class="w-10 h-10 rounded-full bg-blue-500 flex items-center justify-center border-2 border-blue-300 text-sm font-bold shadow-inner text-white">
+                        มช
+                    </div>
+                    <div>
+                        <p class="text-sm font-bold truncate">มหาชัย แซ่หลู่</p>
+                        <p class="text-[11px] text-blue-400 font-medium">ผู้ดูแลระบบ (Admin)</p>
+                    </div>
+                </div>
+            </div>
+        </aside>
+
+        <main class="flex-1 flex flex-col overflow-hidden bg-gray-50/50">
+            <header class="h-16 bg-white shadow-sm flex items-center justify-between px-8 z-10 border-b border-gray-200">
+                <h1 class="text-xl font-bold text-slate-800 flex items-center">
+                    <i class="fas fa-user-shield mr-3 text-blue-600"></i>จัดการข้อมูลพนักงานและสิทธิ์การใช้งาน
+                </h1>
+                <button class="bg-red-50 text-red-600 hover:bg-red-100 px-4 py-2 rounded-lg text-sm font-bold transition border border-red-100 shadow-sm flex items-center">
+                    <i class="fas fa-sign-out-alt mr-2"></i>ออกจากระบบ
+                </button>
+            </header>
+
+            <div class="flex-1 p-8 overflow-y-auto">
+                <div class="bg-white p-5 rounded-xl shadow-sm border border-gray-200 mb-6 flex flex-col lg:flex-row justify-between items-center gap-4">
+                    <div class="flex flex-1 w-full space-x-3">
+                        <div class="relative flex-1 max-w-md">
+                            <i class="fas fa-search absolute left-4 top-1/2 transform -translate-y-1/2 text-gray-400"></i>
+                            <input type="text" placeholder="ค้นหา ชื่อ, นามสกุล หรือ ชื่อผู้ใช้งาน..." class="w-full pl-10 pr-4 py-2.5 bg-gray-50 border border-gray-300 rounded-lg text-sm focus:ring-2 focus:ring-blue-500 outline-none transition shadow-inner">
+                        </div>
+                        <select class="bg-gray-50 border border-gray-300 text-gray-700 text-sm rounded-lg focus:ring-2 focus:ring-blue-500 outline-none px-4 py-2.5 shadow-sm transition">
+                            <option value="">ทุกสิทธิ์การใช้งาน (role)</option>
+                            <option value="ADMIN">ผู้ดูแลระบบ</option>
+                            <option value="WAREHOUSE">พนักงานคลังสินค้า</option>
+                            <option value="DOCUMENT">พนักงานจัดการเอกสาร</option>
+                            <option value="EXECUTIVE">ผู้บริหาร</option>
+                        </select>
+                        <button class="bg-slate-100 text-slate-700 px-4 py-2.5 rounded-lg text-sm font-bold hover:bg-slate-200 transition border border-slate-300">
+                            ค้นหา
+                        </button>
+                    </div>
+                    
+                    <button class="bg-blue-600 text-white px-6 py-2.5 rounded-lg font-bold shadow-md hover:bg-blue-700 transition flex items-center text-sm" onclick="document.getElementById('userModal').classList.remove('hidden')">
+                        <i class="fas fa-user-plus mr-2"></i>เพิ่มพนักงานใหม่
+                    </button>
+                </div>
+
+                <div class="bg-white rounded-xl shadow-sm border border-gray-200 overflow-hidden">
+                    <table class="w-full text-left border-collapse">
+                        <thead class="bg-slate-50 border-b border-gray-200 text-slate-500 text-xs font-bold uppercase">
+                            <tr>
+                                <th class="px-6 py-4 w-20 text-center">รหัส (user_id)</th>
+                                <th class="px-6 py-4">ชื่อผู้ใช้งาน (username)</th>
+                                <th class="px-6 py-4">ชื่อ-นามสกุล (first_name, last_name)</th>
+                                <th class="px-6 py-4">สิทธิ์การใช้งาน (role)</th>
+                                <th class="px-6 py-4 text-center">สถานะ (is_active)</th>
+                                <th class="px-6 py-4 text-center">จัดการ</th>
+                            </tr>
+                        </thead>
+                        <tbody class="divide-y divide-gray-100 text-sm">
+                            <tr class="hover:bg-blue-50/50 transition">
+                                <td class="px-6 py-4 font-bold text-blue-600 text-center">1</td>
+                                <td class="px-6 py-4 font-semibold text-slate-700">mahachai.sa</td>
+                                <td class="px-6 py-4 text-slate-800">มหาชัย แซ่หลู่</td>
+                                <td class="px-6 py-4">
+                                    <span class="px-2.5 py-1 rounded-md bg-purple-100 text-purple-700 text-[11px] font-bold border border-purple-200">ผู้ดูแลระบบ</span>
+                                </td>
+                                <td class="px-6 py-4 text-center">
+                                    <span class="px-3 py-1 rounded-full bg-green-100 text-green-700 text-[10px] font-bold border border-green-200 shadow-sm">ใช้งานปกติ</span>
+                                </td>
+                                <td class="px-6 py-4 text-center space-x-2">
+                                    <button class="text-blue-500 hover:bg-blue-50 p-2 rounded transition" title="แก้ไขข้อมูล"><i class="fas fa-user-edit"></i></button>
+                                    <button class="text-red-500 hover:bg-red-50 p-2 rounded transition" title="ระงับบัญชี"><i class="fas fa-user-lock"></i></button>
+                                </td>
+                            </tr>
+                            <tr class="hover:bg-blue-50/50 transition">
+                                <td class="px-6 py-4 font-bold text-blue-600 text-center">2</td>
+                                <td class="px-6 py-4 font-semibold text-slate-700">ming.wh</td>
+                                <td class="px-6 py-4 text-slate-800">หมิง เจริญทรัพย์</td>
+                                <td class="px-6 py-4">
+                                    <span class="px-2.5 py-1 rounded-md bg-blue-100 text-blue-700 text-[11px] font-bold border border-blue-200">พนักงานคลังสินค้า</span>
+                                </td>
+                                <td class="px-6 py-4 text-center">
+                                    <span class="px-3 py-1 rounded-full bg-green-100 text-green-700 text-[10px] font-bold border border-green-200 shadow-sm">ใช้งานปกติ</span>
+                                </td>
+                                <td class="px-6 py-4 text-center space-x-2">
+                                    <button class="text-blue-500 hover:bg-blue-50 p-2 rounded transition" title="แก้ไขข้อมูล"><i class="fas fa-user-edit"></i></button>
+                                    <button class="text-red-500 hover:bg-red-50 p-2 rounded transition" title="ระงับบัญชี"><i class="fas fa-user-lock"></i></button>
+                                </td>
+                            </tr>
+                            <tr class="hover:bg-blue-50/50 transition">
+                                <td class="px-6 py-4 font-bold text-blue-600 text-center">3</td>
+                                <td class="px-6 py-4 font-semibold text-slate-700">aom.doc</td>
+                                <td class="px-6 py-4 text-slate-800">ออม กิจพานิช</td>
+                                <td class="px-6 py-4">
+                                    <span class="px-2.5 py-1 rounded-md bg-indigo-100 text-indigo-700 text-[11px] font-bold border border-indigo-200">พนักงานจัดการเอกสาร</span>
+                                </td>
+                                <td class="px-6 py-4 text-center">
+                                    <span class="px-3 py-1 rounded-full bg-green-100 text-green-700 text-[10px] font-bold border border-green-200 shadow-sm">ใช้งานปกติ</span>
+                                </td>
+                                <td class="px-6 py-4 text-center space-x-2">
+                                    <button class="text-blue-500 hover:bg-blue-50 p-2 rounded transition" title="แก้ไขข้อมูล"><i class="fas fa-user-edit"></i></button>
+                                    <button class="text-red-500 hover:bg-red-50 p-2 rounded transition" title="ระงับบัญชี"><i class="fas fa-user-lock"></i></button>
+                                </td>
+                            </tr>
+                            <tr class="hover:bg-blue-50/50 transition bg-gray-50/50">
+                                <td class="px-6 py-4 font-bold text-gray-500 text-center">4</td>
+                                <td class="px-6 py-4 font-semibold text-gray-500 line-through">pinto.ex</td>
+                                <td class="px-6 py-4 text-gray-500">ปิ่นโต วิวัฒน์</td>
+                                <td class="px-6 py-4">
+                                    <span class="px-2.5 py-1 rounded-md bg-amber-100 text-amber-700 text-[11px] font-bold border border-amber-200">ผู้บริหาร</span>
+                                </td>
+                                <td class="px-6 py-4 text-center">
+                                    <span class="px-3 py-1 rounded-full bg-red-100 text-red-700 text-[10px] font-bold border border-red-200 shadow-sm">ระงับการใช้งาน</span>
+                                </td>
+                                <td class="px-6 py-4 text-center space-x-2">
+                                    <button class="text-blue-500 hover:bg-blue-50 p-2 rounded transition" title="แก้ไขข้อมูล"><i class="fas fa-user-edit"></i></button>
+                                    <button class="text-green-500 hover:bg-green-50 p-2 rounded transition" title="ปลดล็อกบัญชี"><i class="fas fa-unlock"></i></button>
+                                </td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <div id="userModal" class="fixed inset-0 bg-slate-900/60 backdrop-blur-sm hidden flex items-center justify-center z-50 p-4">
+        <div class="bg-white rounded-2xl shadow-2xl w-full max-w-3xl overflow-hidden flex flex-col">
+            <div class="bg-blue-600 px-6 py-4 text-white flex justify-between items-center shrink-0 shadow-lg">
+                <h3 class="text-lg font-bold flex items-center"><i class="fas fa-user-plus mr-2"></i> บันทึกข้อมูลพนักงาน</h3>
+                <button onclick="document.getElementById('userModal').classList.add('hidden')" class="text-white/80 hover:text-white"><i class="fas fa-times text-xl"></i></button>
+            </div>
+            
+            <form action="#" class="p-8 space-y-6">
+                <h4 class="font-bold text-slate-800 text-sm uppercase tracking-wide border-b border-gray-100 pb-2">ข้อมูลบัญชีผู้ใช้งาน</h4>
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                    <div>
+                        <label class="block text-sm font-bold text-slate-700 mb-2">ชื่อผู้ใช้งาน (username) <span class="text-red-500">*</span></label>
+                        <input type="text" name="username" required placeholder="ภาษาอังกฤษหรือตัวเลข" class="w-full border border-gray-300 rounded-lg p-2.5 text-sm focus:ring-2 focus:ring-blue-500 outline-none transition shadow-sm">
+                    </div>
+                    <div>
+                        <label class="block text-sm font-bold text-slate-700 mb-2">รหัสผ่าน (password_hash) <span class="text-red-500">*</span></label>
+                        <input type="password" name="password_hash" required placeholder="กำหนดรหัสผ่าน" class="w-full border border-gray-300 rounded-lg p-2.5 text-sm focus:ring-2 focus:ring-blue-500 outline-none transition shadow-sm">
+                    </div>
+                </div>
+
+                <h4 class="font-bold text-slate-800 text-sm uppercase tracking-wide border-b border-gray-100 pb-2 pt-2">ข้อมูลส่วนบุคคล</h4>
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                    <div>
+                        <label class="block text-sm font-bold text-slate-700 mb-2">ชื่อจริง (first_name) <span class="text-red-500">*</span></label>
+                        <input type="text" name="first_name" required placeholder="ไม่ต้องระบุคำนำหน้า" class="w-full border border-gray-300 rounded-lg p-2.5 text-sm focus:ring-2 focus:ring-blue-500 outline-none transition shadow-sm">
+                    </div>
+                    <div>
+                        <label class="block text-sm font-bold text-slate-700 mb-2">นามสกุล (last_name) <span class="text-red-500">*</span></label>
+                        <input type="text" name="last_name" required placeholder="ระบุนามสกุล" class="w-full border border-gray-300 rounded-lg p-2.5 text-sm focus:ring-2 focus:ring-blue-500 outline-none transition shadow-sm">
+                    </div>
+                </div>
+
+                <h4 class="font-bold text-slate-800 text-sm uppercase tracking-wide border-b border-gray-100 pb-2 pt-2">สิทธิ์และการเข้าถึง</h4>
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-6 pb-2">
+                    <div>
+                        <label class="block text-sm font-bold text-slate-700 mb-2">สิทธิ์การใช้งาน (role) <span class="text-red-500">*</span></label>
+                        <select name="role" required class="w-full border border-gray-300 rounded-lg p-2.5 text-sm focus:ring-2 focus:ring-blue-500 outline-none bg-white transition shadow-sm">
+                            <option value="">-- เลือกบทบาทและสิทธิ์ --</option>
+                            <option value="ADMIN">ผู้ดูแลระบบ</option>
+                            <option value="WAREHOUSE">พนักงานคลังสินค้า</option>
+                            <option value="DOCUMENT">พนักงานจัดการเอกสาร</option>
+                            <option value="EXECUTIVE">ผู้บริหาร</option>
+                        </select>
+                    </div>
+                    <div>
+                        <label class="block text-sm font-bold text-slate-700 mb-2">สถานะบัญชี (is_active) <span class="text-red-500">*</span></label>
+                        <select name="is_active" required class="w-full border border-gray-300 rounded-lg p-2.5 text-sm focus:ring-2 focus:ring-blue-500 outline-none bg-white transition shadow-sm">
+                            <option value="1">ใช้งานปกติ (Active)</option>
+                            <option value="0">ระงับการใช้งาน (Inactive)</option>
+                        </select>
+                    </div>
+                </div>
+
+                <div class="flex justify-end space-x-3 pt-6 border-t border-gray-100 shrink-0">
+                    <button type="button" onclick="document.getElementById('userModal').classList.add('hidden')" class="px-6 py-2.5 rounded-lg border border-gray-300 text-gray-700 bg-white font-bold text-sm hover:bg-gray-50 transition shadow-sm">ยกเลิก</button>
+                    <button type="submit" class="bg-blue-600 text-white px-8 py-2.5 rounded-lg font-bold text-sm shadow-lg hover:bg-blue-700 transition flex items-center">
+                        <i class="fas fa-save mr-2"></i>บันทึกข้อมูลบุคลากร
+                    </button>
+                </div>
+            </form>
+        </div>
+    </div>
+</body>
+</html>
